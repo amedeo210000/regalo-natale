@@ -5,15 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buon Natale, Amore mio! ✨</title>
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -26,479 +21,141 @@
       --ivory: #fdf8ef;
       --crimson: #8f1620;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
+      margin: 0; padding: 0; min-height: 100%;
       font-family: 'Inter', sans-serif;
       background: radial-gradient(circle at 50% 25%, #3d111a 0%, #1d090e 52%, #0e0407 100%);
-      color: #f7efe2;
-      overflow-x: hidden;
+      color: #f7efe2; overflow-x: hidden;
     }
-
     .font-serif-elegant { font-family: 'Cormorant Garamond', Georgia, serif; }
     .font-script { font-family: 'Great Vibes', cursive; }
 
-    /* Background Canvases */
-    #snow-canvas, #sparkle-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+    #snow-canvas, #sparkle-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #snow-canvas { z-index: 1; }
     #sparkle-canvas { z-index: 40; }
 
-    /* Glassmorphism Cards */
     .glass-card {
       background: rgba(34, 10, 16, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(250, 231, 156, 0.22);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Screen Transitions */
-    .screen {
-      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .hidden-screen {
-      display: none !important;
-    }
-    .fade-in {
-      animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+    .screen { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hidden-screen { display: none !important; }
+    .fade-in { animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    .intro-title { font-size: clamp(2.4rem, 9.2vw, 4.15rem); line-height: 1.1; white-space: nowrap; }
+
+    #entry-gate {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+      background: radial-gradient(circle at 50% 30%, rgba(76, 16, 28, 0.96), rgba(14, 4, 7, 0.99));
+      backdrop-filter: blur(14px);
     }
 
-    /* Single-line responsive intro title with inline "!" */
-    .intro-title {
-      font-size: clamp(2.4rem, 9.2vw, 4.15rem);
-      line-height: 1.1;
-      white-space: nowrap;
-    }
+    .gift-scene { width: 186px; height: 186px; margin: 0 auto; perspective: 950px; position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .gift-aura { position: absolute; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(250, 231, 156, 0.38) 0%, rgba(212, 175, 55, 0.14) 45%, transparent 72%); animation: auraPulse 3.2s ease-in-out infinite; pointer-events: none; }
+    @keyframes auraPulse { 0%, 100% { transform: scale(0.92); opacity: 0.65; } 50% { transform: scale(1.16); opacity: 1; } }
 
-    /* ==================== 3D CSS GIFT BOX ==================== */
-    .gift-scene {
-      width: 186px;
-      height: 186px;
-      margin: 0 auto;
-      perspective: 950px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
+    .gift-box { width: 112px; height: 112px; position: relative; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(24deg); animation: giftFloat 4.2s ease-in-out infinite; transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes giftFloat { 0%, 100% { transform: rotateX(-16deg) rotateY(22deg) translateY(0); } 50% { transform: rotateX(-12deg) rotateY(30deg) translateY(-10px); } }
+    .gift-box.bounce { animation: giftBounce 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes giftBounce { 0% { transform: rotateX(-16deg) rotateY(24deg) scale(1); } 35% { transform: rotateX(-10deg) rotateY(34deg) translateY(-22px) scale(1.08); } 65% { transform: rotateX(-18deg) rotateY(18deg) translateY(4px) scale(0.96); } 100% { transform: rotateX(-16deg) rotateY(24deg) scale(1); } }
+    .gift-box.shake { animation: giftShake 0.45s ease-in-out; }
+    @keyframes giftShake { 0%, 100% { transform: rotateX(-16deg) rotateY(24deg) translateX(0); } 20% { transform: rotateX(-16deg) rotateY(16deg) translateX(-10px); } 40% { transform: rotateX(-16deg) rotateY(32deg) translateX(10px); } 60% { transform: rotateX(-16deg) rotateY(18deg) translateX(-6px); } 80% { transform: rotateX(-16deg) rotateY(28deg) translateX(6px); } }
 
-    .gift-aura {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(250, 231, 156, 0.38) 0%, rgba(212, 175, 55, 0.14) 45%, transparent 72%);
-      animation: auraPulse 3.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes auraPulse {
-      0%, 100% { transform: scale(0.92); opacity: 0.65; }
-      50% { transform: scale(1.16); opacity: 1; }
-    }
+    .gift-face { position: absolute; width: 112px; height: 112px; background: linear-gradient(135deg, #b32025 0%, #6d1014 100%); border: 1px solid rgba(250, 231, 156, 0.28); backface-visibility: visible; }
+    .face-front { transform: translateZ(56px); } .face-back { transform: rotateY(180deg) translateZ(56px); } .face-right { transform: rotateY(90deg) translateZ(56px); } .face-left { transform: rotateY(-90deg) translateZ(56px); } .face-bottom { transform: rotateX(-90deg) translateZ(56px); background: #4a0a0d; }
 
-    .gift-box {
-      width: 112px;
-      height: 112px;
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateX(-16deg) rotateY(24deg);
-      animation: giftFloat 4.2s ease-in-out infinite;
-      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+    .ribbon-v, .ribbon-h { position: absolute; background: linear-gradient(90deg, #9f7412 0%, #fae79c 38%, #fff5c8 50%, #d4af37 68%, #9f7412 100%); box-shadow: 0 0 10px rgba(250, 231, 156, 0.45), inset 0 0 2px rgba(255, 255, 255, 0.65); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 2; }
+    .ribbon-v { width: 22px; height: 100%; left: 50%; top: 0; transform: translateX(-50%); }
+    .ribbon-h { height: 22px; width: 100%; top: 50%; left: 0; transform: translateY(-50%); }
 
-    @keyframes giftFloat {
-      0%, 100% { transform: rotateX(-16deg) rotateY(22deg) translateY(0); }
-      50% { transform: rotateX(-12deg) rotateY(30deg) translateY(-10px); }
-    }
+    .gift-lid { position: absolute; width: 120px; height: 28px; top: -13px; left: -4px; transform-style: preserve-3d; transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease; }
+    .lid-top { position: absolute; width: 120px; height: 120px; background: linear-gradient(135deg, #c9282d 0%, #831419 100%); transform: rotateX(90deg) translateZ(60px); border: 1px solid rgba(250, 231, 156, 0.38); transform-style: preserve-3d; }
+    .lid-front { position: absolute; width: 120px; height: 28px; background: #a31f24; transform: translateZ(60px); } .lid-back { position: absolute; width: 120px; height: 28px; background: #6b1114; transform: rotateY(180deg) translateZ(60px); } .lid-right { position: absolute; width: 120px; height: 28px; background: #811519; transform: rotateY(90deg) translateZ(60px); } .lid-left { position: absolute; width: 120px; height: 28px; background: #8f191e; transform: rotateY(-90deg) translateZ(60px); }
 
-    .gift-box.bounce {
-      animation: giftBounce 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    @keyframes giftBounce {
-      0% { transform: rotateX(-16deg) rotateY(24deg) scale(1); }
-      35% { transform: rotateX(-10deg) rotateY(34deg) translateY(-22px) scale(1.08); }
-      65% { transform: rotateX(-18deg) rotateY(18deg) translateY(4px) scale(0.96); }
-      100% { transform: rotateX(-16deg) rotateY(24deg) scale(1); }
-    }
+    .gift-bow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) translateZ(10px); width: 74px; height: 38px; pointer-events: none; transform-style: preserve-3d; z-index: 5; }
+    .bow-loop { position: absolute; top: 2px; width: 34px; height: 26px; border: 6px solid #fae79c; border-radius: 50% 50% 0 50%; background: linear-gradient(135deg, rgba(255, 244, 196, 0.52), rgba(184, 139, 30, 0.45)); box-shadow: 0 0 12px rgba(250, 231, 156, 0.65); transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease; }
+    .bow-loop.left { left: 2px; transform: rotateX(-55deg) rotate(-22deg); }
+    .bow-loop.right { right: 2px; border-radius: 50% 50% 50% 0; transform: rotateX(-55deg) rotate(22deg); }
+    .bow-knot { position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff5c8, #d4af37 60%, #8a6910 100%); transform: translate(-50%, -50%) translateZ(6px); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 10px rgba(250, 231, 156, 0.7); transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease; }
 
-    .gift-box.shake {
-      animation: giftShake 0.45s ease-in-out;
-    }
-    @keyframes giftShake {
-      0%, 100% { transform: rotateX(-16deg) rotateY(24deg) translateX(0); }
-      20% { transform: rotateX(-16deg) rotateY(16deg) translateX(-10px); }
-      40% { transform: rotateX(-16deg) rotateY(32deg) translateX(10px); }
-      60% { transform: rotateX(-16deg) rotateY(18deg) translateX(-6px); }
-      80% { transform: rotateX(-16deg) rotateY(28deg) translateX(6px); }
-    }
+    .gift-inner-glow { position: absolute; inset: 6px; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #fff9db 0%, #fae79c 38%, rgba(212, 175, 55, 0) 75%); transform: rotateX(90deg) translateZ(56px) scale(0.4); opacity: 0; pointer-events: none; transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); filter: blur(6px); z-index: 3; }
+    .gift-box.untied-1 .bow-knot { transform: translate(-50%, -50%) translateZ(14px) scale(0.84) rotate(12deg); }
+    .gift-box.untied-1 .bow-loop.left { transform: rotateX(-40deg) rotate(-42deg) translate(-8px, -2px) scaleX(1.12); }
+    .gift-box.untied-1 .bow-loop.right { transform: rotateX(-40deg) rotate(42deg) translate(8px, -2px) scaleX(1.12); }
+    .gift-box.untied-1 .ribbon-h { opacity: 0.72; transform: translateY(-50%) scaleY(0.86); }
+    .gift-box.untied-2 .gift-bow { opacity: 0; transform: translate(-50%, -50%) translateZ(26px) translateY(-18px) scale(1.2); transition: transform 0.75s ease, opacity 0.55s ease; }
+    .gift-box.untied-2 .bow-loop.left { transform: rotateX(-25deg) rotate(-75deg) translate(-34px, -10px) scale(0.8); opacity: 0; }
+    .gift-box.untied-2 .bow-loop.right { transform: rotateX(-25deg) rotate(75deg) translate(34px, -10px) scale(0.8); opacity: 0; }
+    .gift-box.untied-2 .ribbon-h { opacity: 0; transform: translateY(140%) scaleY(0.2); }
+    .gift-box.untied-2 .ribbon-v { opacity: 0.65; transform: translateX(-50%) scaleX(0.75); }
+    .gift-box.untied-2 .gift-lid { transform: translateY(-22px) rotateX(10deg); }
+    .gift-box.untied-2 .gift-inner-glow { opacity: 0.85; transform: rotateX(90deg) translateZ(60px) scale(1.15); }
+    .gift-box.opened .ribbon-v, .gift-box.opened .ribbon-h { opacity: 0; transform: translate(-50%, -80px) scale(0.15) rotate(25deg); }
+    .gift-box.opened .gift-inner-glow { opacity: 1; transform: rotateX(90deg) translateZ(72px) scale(1.55); }
+    .gift-box.opened .gift-lid { transform: translateY(-125px) translateZ(-48px) rotateX(78deg) rotateZ(-22deg); opacity: 0; }
 
-    .gift-face {
-      position: absolute;
-      width: 112px;
-      height: 112px;
-      background: linear-gradient(135deg, #b32025 0%, #6d1014 100%);
-      border: 1px solid rgba(250, 231, 156, 0.28);
-      backface-visibility: visible;
-    }
+    .gift-seal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) translateZ(4px); width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2b2, #d4af37 55%, #8a6910 100%); display: flex; align-items: center; justify-content: center; color: #4f0c0f; font-weight: 700; box-shadow: 0 0 16px rgba(250, 231, 156, 0.8); z-index: 4; transition: opacity 0.4s ease, transform 0.4s ease; }
+    .gift-box.opened .gift-seal { opacity: 0; transform: translate(-50%, -50%) scale(0); }
 
-    .face-front  { transform: translateZ(56px); }
-    .face-back   { transform: rotateY(180deg) translateZ(56px); }
-    .face-right  { transform: rotateY(90deg) translateZ(56px); }
-    .face-left   { transform: rotateY(-90deg) translateZ(56px); }
-    .face-bottom { transform: rotateX(-90deg) translateZ(56px); background: #4a0a0d; }
+    .spotlight { position: relative; }
+    .spotlight::before { content: ''; position: absolute; inset: -32px; border-radius: 36px; background: radial-gradient(circle, rgba(250, 231, 156, 0.25) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 72%); z-index: -1; animation: auraPulse 3.6s ease-in-out infinite; }
 
-    /* Prominent Satin Gold Ribbons */
-    .ribbon-v, .ribbon-h {
-      position: absolute;
-      background: linear-gradient(90deg, #9f7412 0%, #fae79c 38%, #fff5c8 50%, #d4af37 68%, #9f7412 100%);
-      box-shadow: 0 0 10px rgba(250, 231, 156, 0.45), inset 0 0 2px rgba(255, 255, 255, 0.65);
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 2;
-    }
-    .ribbon-v {
-      width: 22px;
-      height: 100%;
-      left: 50%;
-      top: 0;
-      transform: translateX(-50%);
-    }
-    .ribbon-h {
-      height: 22px;
-      width: 100%;
-      top: 50%;
-      left: 0;
-      transform: translateY(-50%);
-    }
+    .envelope-wrapper { position: relative; width: 100%; max-width: 360px; height: 230px; margin: 0 auto; perspective: 1000px; cursor: pointer; }
+    .envelope-body { position: relative; width: 100%; height: 100%; background: linear-gradient(160deg, #fbf4e6 0%, #ede0c8 100%); border-radius: 14px; box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(184, 139, 30, 0.35); overflow: hidden; }
+    .envelope-flap { position: absolute; top: 0; left: 0; width: 100%; height: 55%; background: linear-gradient(180deg, #f3e7d0 0%, #e4d2b2 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 4; border-bottom: 1px solid rgba(184, 139, 30, 0.25); }
+    .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+    .wax-seal { position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #c92a2a, #8b1414 65%, #5c0a0a 100%); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 200, 200, 0.25); display: flex; align-items: center; justify-content: center; color: #fae79c; z-index: 5; transition: opacity 0.45s ease, transform 0.45s ease; border: 2px solid rgba(250, 231, 156, 0.45); }
+    .envelope-wrapper.open .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.3); pointer-events: none; }
 
-    /* Lid */
-    .gift-lid {
-      position: absolute;
-      width: 120px;
-      height: 28px;
-      top: -13px;
-      left: -4px;
-      transform-style: preserve-3d;
-      transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
-    }
-    .lid-top {
-      position: absolute;
-      width: 120px;
-      height: 120px;
-      background: linear-gradient(135deg, #c9282d 0%, #831419 100%);
-      transform: rotateX(90deg) translateZ(60px);
-      border: 1px solid rgba(250, 231, 156, 0.38);
-      transform-style: preserve-3d;
-    }
-    .lid-front  { position: absolute; width: 120px; height: 28px; background: #a31f24; transform: translateZ(60px); }
-    .lid-back   { position: absolute; width: 120px; height: 28px; background: #6b1114; transform: rotateY(180deg) translateZ(60px); }
-    .lid-right  { position: absolute; width: 120px; height: 28px; background: #811519; transform: rotateY(90deg) translateZ(60px); }
-    .lid-left   { position: absolute; width: 120px; height: 28px; background: #8f191e; transform: rotateY(-90deg) translateZ(60px); }
+    .letter-paper { background: linear-gradient(180deg, #fffaf0 0%, #f5ead6 100%); color: #2b1d14; border: 1px solid rgba(184, 139, 30, 0.42); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); position: relative; }
+    .letter-paper::before { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(184, 139, 30, 0.28); border-radius: 14px; pointer-events: none; }
 
-    /* Sculpted Multi-Loop Golden Bow on Lid */
-    .gift-bow {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) translateZ(10px);
-      width: 74px;
-      height: 38px;
-      pointer-events: none;
-      transform-style: preserve-3d;
-      z-index: 5;
-    }
-    .bow-loop {
-      position: absolute;
-      top: 2px;
-      width: 34px;
-      height: 26px;
-      border: 6px solid #fae79c;
-      border-radius: 50% 50% 0 50%;
-      background: linear-gradient(135deg, rgba(255, 244, 196, 0.52), rgba(184, 139, 30, 0.45));
-      box-shadow: 0 0 12px rgba(250, 231, 156, 0.65);
-      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease;
-    }
-    .bow-loop.left {
-      left: 2px;
-      transform: rotateX(-55deg) rotate(-22deg);
-    }
-    .bow-loop.right {
-      right: 2px;
-      border-radius: 50% 50% 50% 0;
-      transform: rotateX(-55deg) rotate(22deg);
-    }
-    .bow-knot {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff5c8, #d4af37 60%, #8a6910 100%);
-      transform: translate(-50%, -50%) translateZ(6px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 10px rgba(250, 231, 156, 0.7);
-      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
-    }
+    .floating-note { position: fixed; font-size: 1.5rem; pointer-events: none; z-index: 50; animation: floatNoteUp 2.6s ease-out forwards; }
+    @keyframes floatNoteUp { 0% { opacity: 0; transform: translateY(0) scale(0.6) rotate(0deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-200px) scale(1.3) rotate(25deg); } }
 
-    /* ==================== PROGRESSIVE UNTYING & INNER GLOW ==================== */
-    .gift-inner-glow {
-      position: absolute;
-      inset: 6px;
-      border-radius: 10px;
-      background: radial-gradient(circle at 50% 40%, #fff9db 0%, #fae79c 38%, rgba(212, 175, 55, 0) 75%);
-      transform: rotateX(90deg) translateZ(56px) scale(0.4);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-      filter: blur(6px);
-      z-index: 3;
-    }
+    .confetti-piece { position: fixed; width: 9px; height: 14px; pointer-events: none; z-index: 50; border-radius: 2px; animation: confettiFall linear forwards; }
+    @keyframes confettiFall { 0% { opacity: 1; transform: translateY(-10vh) rotate(0deg); } 100% { opacity: 0; transform: translateY(105vh) rotate(720deg); } }
 
-    .gift-box.untied-1 .bow-knot {
-      transform: translate(-50%, -50%) translateZ(14px) scale(0.84) rotate(12deg);
-    }
-    .gift-box.untied-1 .bow-loop.left {
-      transform: rotateX(-40deg) rotate(-42deg) translate(-8px, -2px) scaleX(1.12);
-    }
-    .gift-box.untied-1 .bow-loop.right {
-      transform: rotateX(-40deg) rotate(42deg) translate(8px, -2px) scaleX(1.12);
-    }
-    .gift-box.untied-1 .ribbon-h {
-      opacity: 0.72;
-      transform: translateY(-50%) scaleY(0.86);
-    }
-
-    .gift-box.untied-2 .gift-bow {
-      opacity: 0;
-      transform: translate(-50%, -50%) translateZ(26px) translateY(-18px) scale(1.2);
-      transition: transform 0.75s ease, opacity 0.55s ease;
-    }
-    .gift-box.untied-2 .bow-loop.left {
-      transform: rotateX(-25deg) rotate(-75deg) translate(-34px, -10px) scale(0.8);
-      opacity: 0;
-    }
-    .gift-box.untied-2 .bow-loop.right {
-      transform: rotateX(-25deg) rotate(75deg) translate(34px, -10px) scale(0.8);
-      opacity: 0;
-    }
-    .gift-box.untied-2 .ribbon-h {
-      opacity: 0;
-      transform: translateY(140%) scaleY(0.2);
-    }
-    .gift-box.untied-2 .ribbon-v {
-      opacity: 0.65;
-      transform: translateX(-50%) scaleX(0.75);
-    }
-    .gift-box.untied-2 .gift-lid {
-      transform: translateY(-22px) rotateX(10deg);
-    }
-    .gift-box.untied-2 .gift-inner-glow {
-      opacity: 0.85;
-      transform: rotateX(90deg) translateZ(60px) scale(1.15);
-    }
-
-    .gift-box.opened .ribbon-v,
-    .gift-box.opened .ribbon-h {
-      opacity: 0;
-      transform: translate(-50%, -80px) scale(0.15) rotate(25deg);
-    }
-    .gift-box.opened .gift-inner-glow {
-      opacity: 1;
-      transform: rotateX(90deg) translateZ(72px) scale(1.55);
-    }
-    .gift-box.opened .gift-lid {
-      transform: translateY(-125px) translateZ(-48px) rotateX(78deg) rotateZ(-22deg);
-      opacity: 0;
-    }
-
-    .gift-seal {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) translateZ(4px);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff2b2, #d4af37 55%, #8a6910 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #4f0c0f;
-      font-weight: 700;
-      box-shadow: 0 0 16px rgba(250, 231, 156, 0.8);
-      z-index: 4;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .gift-box.opened .gift-seal {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0);
-    }
-
-    /* Warm spotlight behind voucher */
-    .spotlight {
-      position: relative;
-    }
-    .spotlight::before {
-      content: '';
-      position: absolute;
-      inset: -32px;
-      border-radius: 36px;
-      background: radial-gradient(circle, rgba(250, 231, 156, 0.25) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 72%);
-      z-index: -1;
-      animation: auraPulse 3.6s ease-in-out infinite;
-    }
-
-    /* Interactive Ivory Envelope */
-    .envelope-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 360px;
-      height: 230px;
-      margin: 0 auto;
-      perspective: 1000px;
-      cursor: pointer;
-    }
-    .envelope-body {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(160deg, #fbf4e6 0%, #ede0c8 100%);
-      border-radius: 14px;
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(184, 139, 30, 0.35);
-      overflow: hidden;
-    }
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 55%;
-      background: linear-gradient(180deg, #f3e7d0 0%, #e4d2b2 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 4;
-      border-bottom: 1px solid rgba(184, 139, 30, 0.25);
-    }
-    .envelope-wrapper.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-    .wax-seal {
-      position: absolute;
-      top: 52%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #c92a2a, #8b1414 65%, #5c0a0a 100%);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 200, 200, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fae79c;
-      z-index: 5;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-      border: 2px solid rgba(250, 231, 156, 0.45);
-    }
-    .envelope-wrapper.open .wax-seal {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.3);
-      pointer-events: none;
-    }
-
-    /* Digital Letter Paper */
-    .letter-paper {
-      background: linear-gradient(180deg, #fffaf0 0%, #f5ead6 100%);
-      color: #2b1d14;
-      border: 1px solid rgba(184, 139, 30, 0.42);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      position: relative;
-    }
-    .letter-paper::before {
-      content: '';
-      position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(184, 139, 30, 0.28);
-      border-radius: 14px;
-      pointer-events: none;
-    }
-
-    /* Confetti & Floating Music Notes */
-    .floating-note {
-      position: fixed;
-      font-size: 1.5rem;
-      pointer-events: none;
-      z-index: 50;
-      animation: floatNoteUp 2.6s ease-out forwards;
-    }
-    @keyframes floatNoteUp {
-      0% { opacity: 0; transform: translateY(0) scale(0.6) rotate(0deg); }
-      20% { opacity: 1; }
-      100% { opacity: 0; transform: translateY(-200px) scale(1.3) rotate(25deg); }
-    }
-
-    .confetti-piece {
-      position: fixed;
-      width: 9px;
-      height: 14px;
-      pointer-events: none;
-      z-index: 50;
-      border-radius: 2px;
-      animation: confettiFall linear forwards;
-    }
-    @keyframes confettiFall {
-      0% { opacity: 1; transform: translateY(-10vh) rotate(0deg); }
-      100% { opacity: 0; transform: translateY(105vh) rotate(720deg); }
-    }
-
-    /* Subtle shake on wrong answer input */
-    .input-shake {
-      animation: inputShake 0.38s ease-in-out;
-    }
-    @keyframes inputShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-5px); }
-    }
+    .input-shake { animation: inputShake 0.38s ease-in-out; }
+    @keyframes inputShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-5px); } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between p-4 sm:p-6">
 
-  <!-- Background Snow & Foreground Sparkle Trail -->
+  <div id="entry-gate">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-7 text-center fade-in">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fae79c]/10 border border-[#fae79c]/30 text-[#fae79c] text-xs font-medium tracking-wider uppercase mb-4">
+        <i data-lucide="music" class="w-3.5 h-3.5"></i>
+        <span>Natale 2026</span>
+      </div>
+      <h2 class="font-script text-5xl text-[#fae79c] mb-2">Per Elena</h2>
+      <p class="text-sm text-[#f0e6d2]/85 mb-6 leading-relaxed">
+        Tocca <strong>Apri</strong> per avviare la musica e scoprire il tuo regalo.
+      </p>
+      <button id="gate-open-btn" type="button" onclick="enterGiftExperience()"
+        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#fae79c] to-[#d4af37] text-[#1a1308] font-bold text-base shadow-[0_10px_28px_rgba(212,175,55,0.45)] hover:scale-[1.02] active:scale-95 transition inline-flex items-center justify-center gap-2">
+        <i data-lucide="gift" class="w-5 h-5"></i>
+        <span>Apri</span>
+      </button>
+    </div>
+  </div>
+
   <canvas id="snow-canvas"></canvas>
   <canvas id="sparkle-canvas"></canvas>
 
-  <!-- Floating Top Controls -->
   <header class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between p-4 sm:p-5 pointer-events-none">
-    <!-- Audio Toggle -->
     <button id="audio-toggle" onclick="toggleAudio()"
       class="pointer-events-auto w-11 h-11 rounded-full glass-card flex items-center justify-center text-[#fae79c] hover:scale-105 active:scale-95 transition"
       title="Attiva/Disattiva musica natalizia">
       <i id="audio-icon" data-lucide="volume-x" class="w-5 h-5"></i>
     </button>
 
-    <!-- Personalize Toggle -->
     <button onclick="openSettings()"
       class="pointer-events-auto px-3.5 h-11 rounded-full glass-card flex items-center gap-2 text-[#fae79c] text-xs sm:text-sm font-medium hover:scale-105 active:scale-95 transition"
       title="Personalizza il regalo">
@@ -507,18 +164,13 @@
     </button>
   </header>
 
-  <!-- Main Content -->
   <main class="relative z-10 w-full max-w-xl mx-auto my-auto py-12 px-2">
-
-    <!-- ==================== SCREEN 1: INTRO & RIDDLES ==================== -->
     <section id="screen-quiz" class="screen fade-in text-center flex flex-col items-center">
-      <!-- Top Badge -->
       <div class="mb-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fae79c]/10 border border-[#fae79c]/30 text-[#fae79c] text-xs font-medium tracking-wider uppercase">
         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
         <span id="step-badge">Natale 2026</span>
       </div>
 
-      <!-- Single-line responsive title -->
       <h1 class="font-script intro-title text-[#fae79c] drop-shadow-md mt-1 mb-2">
         Ciao <span id="display-recipient-title">Amore mio</span>!
       </h1>
@@ -527,7 +179,6 @@
         Un regalo speciale per te... ma dovrai conquistarlo!
       </p>
 
-      <!-- 3D Gift Box Centerpiece -->
       <div class="gift-scene mb-7" onclick="onGiftBoxClick()" title="Tocca il pacco regalo!">
         <div class="gift-aura"></div>
         <div id="gift-box" class="gift-box">
@@ -559,7 +210,6 @@
         </div>
       </div>
 
-      <!-- Intro Prompt Card -->
       <div id="start-prompt" class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 text-center">
         <p class="text-sm sm:text-base text-[#f0e6d2]/90 leading-relaxed mb-5">
           Risolvi 3 piccoli indovinelli per sciogliere il nastro e scoprire cosa ti aspetta.
@@ -571,13 +221,9 @@
         </button>
       </div>
 
-      <!-- Riddle Card (Hidden until started) -->
       <div id="riddle-card" class="hidden-screen glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 text-left">
-        <!-- Progress Dots -->
         <div class="flex items-center justify-between mb-4">
-          <span id="riddle-counter" class="text-xs font-semibold tracking-wider uppercase text-[#fae79c]">
-            Indovinello 1 di 3
-          </span>
+          <span id="riddle-counter" class="text-xs font-semibold tracking-wider uppercase text-[#fae79c]">Indovinello 1 di 3</span>
           <div class="flex items-center gap-2">
             <span id="dot-0" class="w-2.5 h-2.5 rounded-full bg-[#fae79c] shadow-[0_0_8px_#fae79c]"></span>
             <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
@@ -587,13 +233,9 @@
 
         <p id="riddle-question" class="font-serif-elegant text-xl sm:text-2xl text-[#fdf8ef] leading-snug italic mb-5"></p>
 
-        <!-- Free-text Answer Form -->
         <form onsubmit="submitAnswer(event)" class="space-y-3">
-          <div class="relative">
-            <input id="answer-input" type="text" autocomplete="off" placeholder="Scrivi qui la tua risposta..."
-              class="w-full px-4 py-3.5 rounded-2xl bg-black/35 border border-[#fae79c]/35 text-[#fdf8ef] placeholder-[#e8dfcb]/45 text-sm sm:text-base focus:outline-none focus:border-[#fae79c] focus:ring-2 focus:ring-[#fae79c]/25 transition" />
-          </div>
-
+          <input id="answer-input" type="text" autocomplete="off" placeholder="Scrivi qui la tua risposta..."
+            class="w-full px-4 py-3.5 rounded-2xl bg-black/35 border border-[#fae79c]/35 text-[#fdf8ef] placeholder-[#e8dfcb]/45 text-sm sm:text-base focus:outline-none focus:border-[#fae79c] focus:ring-2 focus:ring-[#fae79c]/25 transition" />
           <button type="submit"
             class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#fae79c] to-[#d4af37] text-[#1a1308] font-bold text-sm sm:text-base shadow-[0_8px_22px_rgba(212,175,55,0.3)] hover:scale-[1.02] active:scale-95 transition flex items-center justify-center gap-2">
             <span>Conferma</span>
@@ -601,13 +243,10 @@
           </button>
         </form>
 
-        <!-- Feedback Message -->
         <p id="riddle-feedback" class="text-xs sm:text-sm text-center mt-3 min-h-[20px] font-medium"></p>
 
-        <!-- Hint Toggle -->
         <div class="mt-2 pt-3 border-t border-white/10 text-center">
-          <button type="button" onclick="toggleHint()"
-            class="text-xs text-[#fae79c]/80 hover:text-[#fae79c] underline underline-offset-4 transition inline-flex items-center gap-1.5">
+          <button type="button" onclick="toggleHint()" class="text-xs text-[#fae79c]/80 hover:text-[#fae79c] underline underline-offset-4 transition inline-flex items-center gap-1.5">
             <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
             <span>Hai bisogno di un indizio?</span>
           </button>
@@ -616,34 +255,23 @@
       </div>
     </section>
 
-    <!-- ==================== SCREEN 2: GIFT REVEAL VOUCHER ==================== -->
     <section id="screen-reveal" class="hidden-screen screen text-center flex flex-col items-center">
       <div class="mb-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fae79c]/15 border border-[#fae79c]/40 text-[#fae79c] text-xs font-semibold tracking-wider uppercase">
         <i data-lucide="gift" class="w-3.5 h-3.5"></i>
         <span>Sorpresa Sbloccata!</span>
       </div>
 
-      <h2 class="font-script text-5xl sm:text-6xl text-[#fae79c] drop-shadow-md leading-tight mb-2">
-        Il tuo regalo di Natale
-      </h2>
-      <p class="text-sm sm:text-base text-[#f0e6d2]/90 mb-7 max-w-md">
-        Perché la tua voce merita un palco tutto suo ✨
-      </p>
+      <h2 class="font-script text-5xl sm:text-6xl text-[#fae79c] drop-shadow-md leading-tight mb-2">Il tuo regalo di Natale</h2>
+      <p class="text-sm sm:text-base text-[#f0e6d2]/90 mb-7 max-w-md">Perché la tua voce merita un palco tutto suo ✨</p>
 
-      <!-- Ivory/Cream Official Voucher Card -->
       <div class="spotlight w-full max-w-md mb-5 text-left">
         <div class="relative rounded-3xl p-6 sm:p-7 border-2 border-[#d4af37]/80 shadow-[0_24px_60px_rgba(0,0,0,0.55)] overflow-hidden"
              style="background: linear-gradient(160deg, #fffaf0 0%, #f5ead6 100%); color: #1b2824;">
           <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-[#d4af37]/15 pointer-events-none"></div>
-
           <div class="relative z-10 flex items-start justify-between gap-4 mb-5">
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8f1d21] mb-2">
-                Buono Regalo Ufficiale
-              </p>
-              <h3 id="display-gift-title" class="font-serif-elegant text-3xl sm:text-[2.1rem] font-bold text-[#142a26] leading-[1.12]">
-                Lezione di Canto a Barcellona
-              </h3>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8f1d21] mb-2">Buono Regalo Ufficiale</p>
+              <h3 id="display-gift-title" class="font-serif-elegant text-3xl sm:text-[2.1rem] font-bold text-[#142a26] leading-[1.12]">Lezione di Canto a Barcellona</h3>
             </div>
             <div class="shrink-0 w-14 h-14 rounded-2xl bg-[#8f1d21] text-white flex items-center justify-center shadow-[0_8px_18px_rgba(143,29,33,0.35)] mt-4">
               <i data-lucide="music" class="w-7 h-7"></i>
@@ -653,13 +281,9 @@
           <div class="relative z-10 border-t border-[#d4af37]/30 pt-4 mb-4">
             <div class="flex items-start gap-2.5 mb-3">
               <i data-lucide="map-pin" class="w-4 h-4 text-[#8f1d21] shrink-0 mt-1"></i>
-              <p id="display-gift-subtitle" class="text-sm font-semibold text-[#2d1e15] leading-snug">
-                Shine Music School • Quartiere di Gràcia
-              </p>
+              <p id="display-gift-subtitle" class="text-sm font-semibold text-[#2d1e15] leading-snug">Shine Music School • Quartiere di Gràcia</p>
             </div>
-            <p class="text-sm text-[#3d2e24] leading-relaxed">
-              Un buono speciale per iniziare o perfezionare la tua avventura nel canto, tirando fuori tutta la tua voce!
-            </p>
+            <p class="text-sm text-[#3d2e24] leading-relaxed">Un buono speciale per iniziare o perfezionare la tua avventura nel canto, tirando fuori tutta la tua voce!</p>
           </div>
 
           <div class="relative z-10 border-t border-[#d4af37]/30 pt-4">
@@ -668,14 +292,11 @@
               <span>Scopri la Shine Music School</span>
               <i data-lucide="external-link" class="w-4 h-4 text-[#fae79c]"></i>
             </a>
-            <p class="text-xs font-bold tracking-wide text-[#8f1d21]">
-              Barcellona • 2026
-            </p>
+            <p class="text-xs font-bold tracking-wide text-[#8f1d21]">Barcellona • 2026</p>
           </div>
         </div>
       </div>
 
-      <!-- Golden Button Below Card -->
       <button onclick="goToEnvelope()"
         class="w-full max-w-md py-4 px-6 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#fae79c] to-[#d4af37] text-[#1a1308] font-bold text-sm sm:text-base shadow-[0_8px_24px_rgba(212,175,55,0.4)] hover:scale-[1.02] active:scale-95 transition flex items-center justify-center gap-2">
         <i data-lucide="mail" class="w-4 h-4"></i>
@@ -683,12 +304,10 @@
       </button>
     </section>
 
-    <!-- ==================== SCREEN 3: ENVELOPE & DIGITAL LETTER ==================== -->
     <section id="screen-letter" class="hidden-screen screen text-center flex flex-col items-center">
       <div id="envelope-stage" class="w-full flex flex-col items-center">
         <p class="font-script text-4xl sm:text-5xl text-[#fae79c] mb-2">Un ultimo pensiero</p>
         <p class="text-sm text-[#f0e6d2]/85 mb-8">Tocca il sigillo di ceralacca per aprire la busta</p>
-
         <div id="envelope-wrapper" class="envelope-wrapper mb-6" onclick="openEnvelope()">
           <div class="envelope-body">
             <div class="envelope-flap"></div>
@@ -696,9 +315,7 @@
               <p class="font-script text-2xl text-[#6e4e18]">Per <span id="display-envelope-name">Elena</span></p>
             </div>
           </div>
-          <div class="wax-seal">
-            <i data-lucide="heart" class="w-6 h-6 fill-current"></i>
-          </div>
+          <div class="wax-seal"><i data-lucide="heart" class="w-6 h-6 fill-current"></i></div>
         </div>
       </div>
 
@@ -708,34 +325,24 @@
             <i data-lucide="sparkles" class="w-5 h-5 text-[#b58c24] mx-auto mb-1"></i>
             <p class="text-[11px] uppercase tracking-[0.25em] text-[#8a6910] font-semibold">Per Elena</p>
           </div>
-
           <p id="display-letter-text" class="font-serif-elegant text-xl sm:text-2xl text-[#2d1e15] leading-relaxed whitespace-pre-line mb-7"></p>
-
           <div class="text-right pt-2">
-            <p id="display-signature" class="font-script text-3xl sm:text-4xl text-[#7a1b22]">
-              Con amore, Amedeo
-            </p>
+            <p id="display-signature" class="font-script text-3xl sm:text-4xl text-[#7a1b22]">Con amore, Amedeo</p>
           </div>
         </div>
 
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <button onclick="backToReveal()"
-            class="px-5 py-2.5 rounded-xl glass-card text-xs sm:text-sm text-[#fae79c] hover:bg-white/10 transition inline-flex items-center gap-2">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>Torna al buono</span>
+          <button onclick="backToReveal()" class="px-5 py-2.5 rounded-xl glass-card text-xs sm:text-sm text-[#fae79c] hover:bg-white/10 transition inline-flex items-center gap-2">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Torna al buono</span>
           </button>
-          <button onclick="restartExperience()"
-            class="px-5 py-2.5 rounded-xl glass-card text-xs sm:text-sm text-[#e8dfcb] hover:bg-white/10 transition inline-flex items-center gap-2">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            <span>Rigioca</span>
+          <button onclick="restartExperience()" class="px-5 py-2.5 rounded-xl glass-card text-xs sm:text-sm text-[#e8dfcb] hover:bg-white/10 transition inline-flex items-center gap-2">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i><span>Rigioca</span>
           </button>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ==================== SETTINGS / PERSONALIZE MODAL ==================== -->
   <div id="settings-modal" class="hidden-screen fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-7 max-h-[90vh] overflow-y-auto text-left">
       <div class="flex items-center justify-between mb-4">
@@ -782,13 +389,9 @@
         <div class="pt-3 border-t border-white/10 space-y-2.5">
           <div class="flex items-center justify-between">
             <label class="block text-xs font-semibold text-[#fae79c]">Audio di sottofondo</label>
-            <button type="button" onclick="clearCustomAudio()" class="text-[11px] text-[#ffb4b4] hover:underline">
-              Usa Jingle Bell Rock synth
-            </button>
+            <button type="button" onclick="clearCustomAudio()" class="text-[11px] text-[#ffb4b4] hover:underline">Usa Jingle Bell Rock synth</button>
           </div>
-          <p class="text-[11px] text-[#e8dfcb]/75 leading-relaxed">
-            Di default suona il tuo audio caricato su GitHub Pages. In alternativa carica un file locale o incolla un URL diretto.
-          </p>
+          <p class="text-[11px] text-[#e8dfcb]/75 leading-relaxed">Di default suona il tuo audio caricato su GitHub Pages.</p>
           <div>
             <label class="block text-[11px] text-[#fae79c]/80 mb-1">Carica file audio (.mp3, .m4a, .wav, .ogg)</label>
             <input id="cfg-audio-file" type="file" accept=".mp3,.m4a,.wav,.ogg,audio/*" onchange="handleAudioFileUpload(event)"
@@ -803,12 +406,9 @@
         </div>
 
         <div class="pt-3 flex flex-col sm:flex-row gap-2.5">
-          <button onclick="saveAndApplySettings()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#fae79c] to-[#d4af37] text-[#1a1308] font-bold hover:scale-[1.01] transition">
-            Salva e applica
-          </button>
+          <button onclick="saveAndApplySettings()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#fae79c] to-[#d4af37] text-[#1a1308] font-bold hover:scale-[1.01] transition">Salva e applica</button>
           <button onclick="copyShareLink()" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-[#fae79c]/35 text-[#fae79c] font-semibold transition flex items-center justify-center gap-2">
-            <i data-lucide="link" class="w-4 h-4"></i>
-            <span>Copia link</span>
+            <i data-lucide="link" class="w-4 h-4"></i><span>Copia link</span>
           </button>
         </div>
         <p id="cfg-status" class="text-xs text-center text-[#fae79c] min-h-[16px]"></p>
@@ -816,7 +416,6 @@
     </div>
   </div>
 
-  <!-- ==================== SCRIPT ==================== -->
   <script>
     const DEFAULT_AUDIO_URL = 'https://amedeo210000.github.io/xmas-audio/audio.mp3';
 
@@ -862,9 +461,7 @@
           const jsonStr = decodeURIComponent(escape(atob(base64)));
           return JSON.parse(jsonStr);
         }
-      } catch (e) {
-        console.warn('Impossibile leggere la configurazione dal link:', e);
-      }
+      } catch (e) {}
       return null;
     }
 
@@ -875,13 +472,7 @@
     }
 
     function normalizeText(str) {
-      return (str || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
     }
 
     function isCorrectAnswer(userInput, keywords) {
@@ -904,12 +495,29 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function enterGiftExperience() {
+      userMuted = false;
+      syncCustomAudioSource();
+      audioEnabled = true;
+      setAudioIcon(true);
+      stopSwingSynth();
+
+      const p = bgAudioEl.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          initAudio();
+          scheduleNextSwingStep();
+        });
+      }
+
+      document.getElementById('entry-gate').classList.add('hidden-screen');
+      spawnConfetti(22);
+    }
+
     function onGiftBoxClick() {
       unlockAudioOnInteraction();
       const box = document.getElementById('gift-box');
-      box.classList.remove('bounce');
-      void box.offsetWidth;
-      box.classList.add('bounce');
+      box.classList.remove('bounce'); void box.offsetWidth; box.classList.add('bounce');
       spawnMusicNotes(4);
       if (!riddlesStarted) startRiddles();
     }
@@ -920,8 +528,7 @@
       currentRiddleIndex = 0;
       document.getElementById('start-prompt').classList.add('hidden-screen');
       const card = document.getElementById('riddle-card');
-      card.classList.remove('hidden-screen');
-      card.classList.add('fade-in');
+      card.classList.remove('hidden-screen'); card.classList.add('fade-in');
       renderRiddle();
       if (audioEnabled) playChime(523.25);
     }
@@ -937,18 +544,13 @@
       const input = document.getElementById('answer-input');
       input.value = '';
       setTimeout(() => input.focus(), 150);
-
       for (let i = 0; i < 3; i++) {
         const dot = document.getElementById(`dot-${i}`);
-        dot.className = i <= currentRiddleIndex
-          ? 'w-2.5 h-2.5 rounded-full bg-[#fae79c] shadow-[0_0_8px_#fae79c] transition'
-          : 'w-2.5 h-2.5 rounded-full bg-white/25 transition';
+        dot.className = i <= currentRiddleIndex ? 'w-2.5 h-2.5 rounded-full bg-[#fae79c] shadow-[0_0_8px_#fae79c] transition' : 'w-2.5 h-2.5 rounded-full bg-white/25 transition';
       }
     }
 
-    function toggleHint() {
-      document.getElementById('riddle-hint').classList.toggle('hidden-screen');
-    }
+    function toggleHint() { document.getElementById('riddle-hint').classList.toggle('hidden-screen'); }
 
     function submitAnswer(e) {
       e.preventDefault();
@@ -960,33 +562,22 @@
 
       if (isCorrectAnswer(input.value, current.keywords)) {
         feedback.className = 'text-xs sm:text-sm text-center mt-3 min-h-[20px] font-semibold text-[#fae79c]';
-        feedback.textContent = currentRiddleIndex < 2
-          ? 'Bravissima! Il nastro si scioglie un po\'...'
-          : 'Perfetto! Il pacco si sta aprendo... ✨';
-
-        box.classList.remove('bounce', 'shake');
-        void box.offsetWidth;
-        box.classList.add('bounce');
-        spawnConfetti(28);
-        spawnMusicNotes(6);
+        feedback.textContent = currentRiddleIndex < 2 ? 'Bravissima! Il nastro si scioglie un po\'...' : 'Perfetto! Il pacco si sta aprendo... ✨';
+        box.classList.remove('bounce', 'shake'); void box.offsetWidth; box.classList.add('bounce');
+        spawnConfetti(28); spawnMusicNotes(6);
         if (audioEnabled) playChime(currentRiddleIndex === 2 ? 783.99 : 659.25);
-
         if (currentRiddleIndex === 0) box.classList.add('untied-1');
         if (currentRiddleIndex === 1) box.classList.add('untied-2');
 
         setTimeout(() => {
           if (currentRiddleIndex < config.riddles.length - 1) {
-            currentRiddleIndex++;
-            renderRiddle();
+            currentRiddleIndex++; renderRiddle();
           } else {
-            box.classList.add('opened');
-            spawnConfetti(55);
-            spawnMusicNotes(12);
+            box.classList.add('opened'); spawnConfetti(55); spawnMusicNotes(12);
             setTimeout(() => {
               document.getElementById('screen-quiz').classList.add('hidden-screen');
               const reveal = document.getElementById('screen-reveal');
-              reveal.classList.remove('hidden-screen');
-              reveal.classList.add('fade-in');
+              reveal.classList.remove('hidden-screen'); reveal.classList.add('fade-in');
               if (window.lucide) lucide.createIcons();
             }, 950);
           }
@@ -994,12 +585,8 @@
       } else {
         feedback.className = 'text-xs sm:text-sm text-center mt-3 min-h-[20px] font-medium text-[#ffb4b4]';
         feedback.textContent = 'Quasi! Riprova o guarda l\'indizio 😉';
-        box.classList.remove('shake');
-        void box.offsetWidth;
-        box.classList.add('shake');
-        input.classList.remove('input-shake');
-        void input.offsetWidth;
-        input.classList.add('input-shake');
+        box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+        input.classList.remove('input-shake'); void input.offsetWidth; input.classList.add('input-shake');
         if (audioEnabled) playChime(220, 0.16);
       }
     }
@@ -1007,8 +594,7 @@
     function goToEnvelope() {
       document.getElementById('screen-reveal').classList.add('hidden-screen');
       const letterScreen = document.getElementById('screen-letter');
-      letterScreen.classList.remove('hidden-screen');
-      letterScreen.classList.add('fade-in');
+      letterScreen.classList.remove('hidden-screen'); letterScreen.classList.add('fade-in');
       document.getElementById('envelope-stage').classList.remove('hidden-screen');
       document.getElementById('letter-stage').classList.add('hidden-screen');
       document.getElementById('envelope-wrapper').classList.remove('open');
@@ -1018,14 +604,12 @@
     function openEnvelope() {
       const wrapper = document.getElementById('envelope-wrapper');
       if (wrapper.classList.contains('open')) return;
-      wrapper.classList.add('open');
-      spawnMusicNotes(8);
+      wrapper.classList.add('open'); spawnMusicNotes(8);
       if (audioEnabled) playChime(587.33);
       setTimeout(() => {
         document.getElementById('envelope-stage').classList.add('hidden-screen');
         const stage = document.getElementById('letter-stage');
-        stage.classList.remove('hidden-screen');
-        stage.classList.add('fade-in');
+        stage.classList.remove('hidden-screen'); stage.classList.add('fade-in');
         if (window.lucide) lucide.createIcons();
       }, 800);
     }
@@ -1036,8 +620,7 @@
     }
 
     function restartExperience() {
-      currentRiddleIndex = 0;
-      riddlesStarted = false;
+      currentRiddleIndex = 0; riddlesStarted = false;
       const box = document.getElementById('gift-box');
       box.classList.remove('untied-1', 'untied-2', 'opened', 'bounce', 'shake');
       document.getElementById('screen-letter').classList.add('hidden-screen');
@@ -1053,13 +636,11 @@
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
         el.className = 'confetti-piece';
-        el.style.left = Math.random() * 100 + 'vw';
-        el.style.top = (-10 - Math.random() * 20) + 'px';
+        el.style.left = Math.random() * 100 + 'vw'; el.style.top = (-10 - Math.random() * 20) + 'px';
         el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
         el.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
         el.style.animationDelay = (Math.random() * 0.4) + 's';
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 4800);
+        document.body.appendChild(el); setTimeout(() => el.remove(), 4800);
       }
     }
 
@@ -1067,17 +648,13 @@
       const notes = ['♪', '♫', '♬', '✨'];
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
-        el.className = 'floating-note';
-        el.textContent = notes[Math.floor(Math.random() * notes.length)];
-        el.style.left = (25 + Math.random() * 50) + 'vw';
-        el.style.top = (45 + Math.random() * 20) + 'vh';
+        el.className = 'floating-note'; el.textContent = notes[Math.floor(Math.random() * notes.length)];
+        el.style.left = (25 + Math.random() * 50) + 'vw'; el.style.top = (45 + Math.random() * 20) + 'vh';
         el.style.color = Math.random() > 0.35 ? '#fae79c' : '#fff5c8';
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 2700);
+        document.body.appendChild(el); setTimeout(() => el.remove(), 2700);
       }
     }
 
-    // ==================== SETTINGS MODAL ====================
     function openSettings() {
       document.getElementById('cfg-recipient').value = config.recipient;
       document.getElementById('cfg-gift-title').value = config.giftTitle;
@@ -1086,32 +663,21 @@
       document.getElementById('cfg-letter').value = config.letter;
       document.getElementById('cfg-signature').value = config.signature;
       document.getElementById('cfg-audio-url').value = config.audioUrl || '';
-      document.getElementById('cfg-audio-status').textContent = customAudioObjectUrl
-        ? `File locale caricato: ${customAudioFileName}`
-        : (config.audioUrl ? `URL audio attivo: ${config.audioUrl}` : 'Sorgente attiva: Jingle Bell Rock (synth swing).');
+      document.getElementById('cfg-audio-status').textContent = customAudioObjectUrl ? `File locale caricato: ${customAudioFileName}` : `URL audio attivo: ${config.audioUrl || DEFAULT_AUDIO_URL}`;
       document.getElementById('cfg-status').textContent = '';
-
       const container = document.getElementById('cfg-riddles-container');
       container.innerHTML = '';
       config.riddles.forEach((r, idx) => {
         const div = document.createElement('div');
         div.className = 'p-3 rounded-xl bg-black/25 border border-white/10 space-y-2';
-        div.innerHTML = `
-          <p class="text-xs font-semibold text-[#fae79c]">Indovinello ${idx + 1}</p>
-          <textarea id="cfg-rq-${idx}" rows="2" class="w-full px-2.5 py-2 rounded-lg bg-black/40 border border-white/15 text-[#fdf8ef] text-xs">${r.question}</textarea>
-          <input id="cfg-rk-${idx}" type="text" value="${r.keywords.join(', ')}" placeholder="Parole chiave (separate da virgola)" class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[#fdf8ef] text-xs" />
-          <input id="cfg-rh-${idx}" type="text" value="${r.hint}" placeholder="Indizio" class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[#fdf8ef] text-xs" />
-        `;
+        div.innerHTML = `<p class="text-xs font-semibold text-[#fae79c]">Indovinello ${idx + 1}</p><textarea id="cfg-rq-${idx}" rows="2" class="w-full px-2.5 py-2 rounded-lg bg-black/40 border border-white/15 text-[#fdf8ef] text-xs">${r.question}</textarea><input id="cfg-rk-${idx}" type="text" value="${r.keywords.join(', ')}" class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[#fdf8ef] text-xs" /><input id="cfg-rh-${idx}" type="text" value="${r.hint}" class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-[#fdf8ef] text-xs" />`;
         container.appendChild(div);
       });
-
       document.getElementById('settings-modal').classList.remove('hidden-screen');
       if (window.lucide) lucide.createIcons();
     }
 
-    function closeSettings() {
-      document.getElementById('settings-modal').classList.add('hidden-screen');
-    }
+    function closeSettings() { document.getElementById('settings-modal').classList.add('hidden-screen'); }
 
     function readSettingsFromModal() {
       config.recipient = document.getElementById('cfg-recipient').value.trim() || 'Amore mio';
@@ -1121,256 +687,109 @@
       config.letter = document.getElementById('cfg-letter').value;
       config.signature = document.getElementById('cfg-signature').value.trim() || DEFAULT_CONFIG.signature;
       config.audioUrl = document.getElementById('cfg-audio-url').value.trim() || DEFAULT_AUDIO_URL;
-
       config.riddles = config.riddles.map((_, idx) => ({
         question: document.getElementById(`cfg-rq-${idx}`).value.trim(),
         keywords: document.getElementById(`cfg-rk-${idx}`).value.split(',').map(s => s.trim()).filter(Boolean),
         hint: document.getElementById(`cfg-rh-${idx}`).value.trim()
       }));
-
       syncCustomAudioSource();
     }
 
     function saveAndApplySettings() {
-      readSettingsFromModal();
-      applyConfigToDOM();
+      readSettingsFromModal(); applyConfigToDOM();
       document.getElementById('cfg-status').textContent = 'Modifiche applicate!';
       setTimeout(() => closeSettings(), 500);
     }
 
     async function copyShareLink() {
-      readSettingsFromModal();
-      applyConfigToDOM();
+      readSettingsFromModal(); applyConfigToDOM();
       const link = generateShareLink();
       const statusEl = document.getElementById('cfg-status');
-      try {
-        await navigator.clipboard.writeText(link);
-        statusEl.textContent = 'Link copiato negli appunti!';
-      } catch (_) {
-        statusEl.textContent = link;
-      }
+      try { await navigator.clipboard.writeText(link); statusEl.textContent = 'Link copiato negli appunti!'; }
+      catch (_) { statusEl.textContent = link; }
     }
 
-    // ==================== AUDIO: GITHUB MP3 DEFAULT + SWING FALLBACK ====================
     const bgAudioEl = document.createElement('audio');
     bgAudioEl.id = 'bg-music';
     bgAudioEl.loop = true;
     bgAudioEl.preload = 'auto';
     bgAudioEl.volume = 0.85;
+    bgAudioEl.playsInline = true;
+    bgAudioEl.setAttribute('playsinline', '');
+    bgAudioEl.crossOrigin = 'anonymous';
     document.body.appendChild(bgAudioEl);
 
-    let customAudioObjectUrl = null;
-    let customAudioFileName = '';
-    let audioCtx = null;
-    let audioEnabled = false;
-    let userMuted = false;
-    let firstGestureUnlocked = false;
-    let swingTimer = null;
-    let swingStep = 0;
+    let customAudioObjectUrl = null, customAudioFileName = '';
+    let audioCtx = null, audioEnabled = false, userMuted = false, swingTimer = null, swingStep = 0;
 
     const JBR_TEMPO_STEP_MS = 185;
-    const JBR_MELODY = [
-      [740.00, 0.9], [740.00, 0.9], [740.00, 1.8], [0, 0.2],
-      [659.25, 0.9], [659.25, 0.9], [659.25, 1.8], [0, 0.2],
-      [587.33, 0.9], [659.25, 0.9], [740.00, 0.9], [587.33, 2.2],
-      [659.25, 0.9], [659.25, 0.9], [659.25, 1.6], [740.00, 0.8],
-      [783.99, 0.9], [783.99, 0.9], [783.99, 1.6], [659.25, 0.8],
-      [587.33, 0.9], [659.25, 0.9], [740.00, 1.0], [587.33, 2.0],
-      [587.33, 0.9], [587.33, 0.9], [587.33, 0.9], [659.25, 0.9], [740.00, 1.6],
-      [783.99, 0.9], [783.99, 0.9], [783.99, 1.6], [880.00, 0.8],
-      [740.00, 1.0], [659.25, 1.0], [587.33, 2.0],
-      [659.25, 0.9], [740.00, 0.9], [783.99, 1.0], [880.00, 1.0],
-      [987.77, 1.0], [880.00, 1.0], [740.00, 1.2], [587.33, 2.4]
-    ];
+    const JBR_MELODY = [[740.00, 0.9], [740.00, 0.9], [740.00, 1.8], [0, 0.2], [659.25, 0.9], [659.25, 0.9], [659.25, 1.8], [0, 0.2], [587.33, 0.9], [659.25, 0.9], [740.00, 0.9], [587.33, 2.2]];
     const JBR_BASS = [146.83, 185.00, 220.00, 185.00, 196.00, 220.00, 146.83, 164.81];
 
     function initAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
     function playChime(freq, duration = 0.45) {
       if (!audioCtx) initAudio();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
       gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration + 0.05);
-    }
-
-    function playSwingNote(freq, durSec) {
-      if (!audioCtx || !freq) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const overtone = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      overtone.type = 'sine';
-      overtone.frequency.setValueAtTime(freq * 2, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.095, now + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec);
-      const overtoneGain = audioCtx.createGain();
-      overtoneGain.gain.setValueAtTime(0.028, now);
-      overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + durSec * 0.7);
-      osc.connect(gain);
-      overtone.connect(overtoneGain);
-      overtoneGain.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      overtone.start(now);
-      osc.stop(now + durSec + 0.04);
-      overtone.stop(now + durSec + 0.04);
-    }
-
-    function playSwingBass(freq) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.075, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.38);
-    }
-
-    function playJingleBell() {
-      if (!audioCtx) return;
-      const bufferSize = audioCtx.sampleRate * 0.055;
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
-      }
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'highpass';
-      filter.frequency.setValueAtTime(5200, audioCtx.currentTime);
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.032, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.055);
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      noise.start();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + duration + 0.05);
     }
 
     function scheduleNextSwingStep() {
       if (!audioEnabled || hasCustomAudioSource()) return;
       const [freq, beats] = JBR_MELODY[swingStep % JBR_MELODY.length];
-      const swingOffset = (swingStep % 2 === 1) ? 1.18 : 0.86;
-      const delayMs = Math.max(120, Math.round(JBR_TEMPO_STEP_MS * beats * swingOffset));
-      if (freq > 0) playSwingNote(freq, (delayMs / 1000) * 1.15);
-      if (swingStep % 2 === 0) playSwingBass(JBR_BASS[Math.floor(swingStep / 2) % JBR_BASS.length]);
-      playJingleBell();
-      swingStep++;
-      swingTimer = setTimeout(scheduleNextSwingStep, delayMs);
+      const delayMs = Math.max(120, Math.round(JBR_TEMPO_STEP_MS * beats * ((swingStep % 2 === 1) ? 1.18 : 0.86)));
+      if (freq > 0) playChime(freq, (delayMs / 1000) * 0.9);
+      swingStep++; swingTimer = setTimeout(scheduleNextSwingStep, delayMs);
     }
 
-    function hasCustomAudioSource() {
-      return Boolean(customAudioObjectUrl || (config.audioUrl && config.audioUrl.trim()));
-    }
-
-    function setAudioIcon(enabled) {
-      const icon = document.getElementById('audio-icon');
-      if (icon) {
-        icon.setAttribute('data-lucide', enabled ? 'volume-2' : 'volume-x');
-        if (window.lucide) lucide.createIcons();
-      }
-    }
+    function hasCustomAudioSource() { return Boolean(customAudioObjectUrl || (config.audioUrl && config.audioUrl.trim())); }
+    function setAudioIcon(enabled) { const icon = document.getElementById('audio-icon'); if (icon) { icon.setAttribute('data-lucide', enabled ? 'volume-2' : 'volume-x'); if (window.lucide) lucide.createIcons(); } }
 
     function syncCustomAudioSource() {
       const targetSrc = customAudioObjectUrl || (config.audioUrl || '').trim() || DEFAULT_AUDIO_URL;
-      bgAudioEl.loop = true;
-      bgAudioEl.preload = 'auto';
-      if (bgAudioEl.src !== targetSrc) {
-        bgAudioEl.src = targetSrc;
-        bgAudioEl.load();
-      }
-      if (audioEnabled && !userMuted) {
-        stopSwingSynth();
-        bgAudioEl.play().catch(() => {
-          initAudio();
-          scheduleNextSwingStep();
-        });
-      }
+      bgAudioEl.loop = true; bgAudioEl.preload = 'auto';
+      if (bgAudioEl.src !== targetSrc) { bgAudioEl.src = targetSrc; bgAudioEl.load(); }
+      if (audioEnabled && !userMuted) { stopSwingSynth(); bgAudioEl.play().catch(() => { initAudio(); scheduleNextSwingStep(); }); }
     }
 
     function handleAudioFileUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       if (customAudioObjectUrl) URL.revokeObjectURL(customAudioObjectUrl);
-      customAudioObjectUrl = URL.createObjectURL(file);
-      customAudioFileName = file.name;
-      document.getElementById('cfg-audio-url').value = '';
-      config.audioUrl = '';
+      customAudioObjectUrl = URL.createObjectURL(file); customAudioFileName = file.name;
+      document.getElementById('cfg-audio-url').value = ''; config.audioUrl = '';
       document.getElementById('cfg-audio-status').textContent = `File caricato: ${file.name}.`;
       syncCustomAudioSource();
     }
 
     function clearCustomAudio() {
-      if (customAudioObjectUrl) {
-        URL.revokeObjectURL(customAudioObjectUrl);
-        customAudioObjectUrl = null;
-      }
+      if (customAudioObjectUrl) { URL.revokeObjectURL(customAudioObjectUrl); customAudioObjectUrl = null; }
       customAudioFileName = '';
-      const fileInput = document.getElementById('cfg-audio-file');
-      if (fileInput) fileInput.value = '';
-      const urlInput = document.getElementById('cfg-audio-url');
-      if (urlInput) urlInput.value = DEFAULT_AUDIO_URL;
+      const fileInput = document.getElementById('cfg-audio-file'); if (fileInput) fileInput.value = '';
+      const urlInput = document.getElementById('cfg-audio-url'); if (urlInput) urlInput.value = DEFAULT_AUDIO_URL;
       config.audioUrl = DEFAULT_AUDIO_URL;
-      document.getElementById('cfg-audio-status').textContent = 'Sorgente ripristinata: Jingle Bell Rock (synth swing).';
+      document.getElementById('cfg-audio-status').textContent = 'Sorgente ripristinata.';
       syncCustomAudioSource();
     }
 
-    function stopSwingSynth() {
-      if (swingTimer) {
-        clearTimeout(swingTimer);
-        swingTimer = null;
-      }
-    }
+    function stopSwingSynth() { if (swingTimer) { clearTimeout(swingTimer); swingTimer = null; } }
 
-    function unlockAudioOnInteraction() {
-      if (userMuted || audioEnabled) return;
-      firstGestureUnlocked = true;
+    function forcePlayAudio() {
+      if (userMuted) return;
       audioEnabled = true;
       setAudioIcon(true);
       syncCustomAudioSource();
-      bgAudioEl.play().catch(() => {
-        initAudio();
-        stopSwingSynth();
-        scheduleNextSwingStep();
-      });
-    }
-
-    function toggleAudio() {
-      if (audioEnabled) {
-        audioEnabled = false;
-        userMuted = true;
-        setAudioIcon(false);
-        stopSwingSynth();
-        bgAudioEl.pause();
-      } else {
-        audioEnabled = true;
-        userMuted = false;
-        setAudioIcon(true);
-        syncCustomAudioSource();
-        bgAudioEl.play().catch(() => {
+      const p = bgAudioEl.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
           initAudio();
           stopSwingSynth();
           scheduleNextSwingStep();
@@ -1378,109 +797,77 @@
       }
     }
 
-    // ==================== PARALLAX SNOW CANVAS ====================
-    const snowCanvas = document.getElementById('snow-canvas');
-    const snowCtx = snowCanvas.getContext('2d');
-    let snowflakes = [];
+    function unlockAudioOnInteraction() {
+      if (userMuted) return;
+      if (!audioEnabled || bgAudioEl.paused) forcePlayAudio();
+    }
+
+    function toggleAudio() {
+      if (audioEnabled && !bgAudioEl.paused) {
+        audioEnabled = false; userMuted = true; setAudioIcon(false); stopSwingSynth(); bgAudioEl.pause();
+      } else {
+        userMuted = false; forcePlayAudio();
+      }
+    }
+
+    const snowCanvas = document.getElementById('snow-canvas'), snowCtx = snowCanvas.getContext('2d');
+    const sparkleCanvas = document.getElementById('sparkle-canvas'), sparkleCtx = sparkleCanvas.getContext('2d');
+    let snowflakes = [], sparkles = [];
 
     function resizeCanvases() {
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-      sparkleCanvas.width = window.innerWidth;
-      sparkleCanvas.height = window.innerHeight;
+      snowCanvas.width = sparkleCanvas.width = window.innerWidth;
+      snowCanvas.height = sparkleCanvas.height = window.innerHeight;
     }
 
     function initSnow() {
       snowflakes = Array.from({ length: 75 }, () => {
         const depth = Math.random();
-        return {
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          r: 0.8 + depth * 2.4,
-          speed: 0.35 + depth * 1.15,
-          drift: (Math.random() - 0.5) * 0.5,
-          alpha: 0.25 + depth * 0.55
-        };
+        return { x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, r: 0.8 + depth * 2.4, speed: 0.35 + depth * 1.15, drift: (Math.random() - 0.5) * 0.5, alpha: 0.25 + depth * 0.55 };
       });
     }
 
     function animateSnow() {
       snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       for (const f of snowflakes) {
-        f.y += f.speed;
-        f.x += f.drift;
-        if (f.y > snowCanvas.height + 5) {
-          f.y = -5;
-          f.x = Math.random() * snowCanvas.width;
-        }
-        snowCtx.beginPath();
-        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        snowCtx.fillStyle = `rgba(255, 248, 232, ${f.alpha})`;
-        snowCtx.fill();
+        f.y += f.speed; f.x += f.drift;
+        if (f.y > snowCanvas.height + 5) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+        snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 248, 232, ${f.alpha})`; snowCtx.fill();
       }
       requestAnimationFrame(animateSnow);
     }
 
-    // ==================== GOLDEN SPARKLE TRAIL ====================
-    const sparkleCanvas = document.getElementById('sparkle-canvas');
-    const sparkleCtx = sparkleCanvas.getContext('2d');
-    let sparkles = [];
-
     function addSparkles(x, y, count = 2) {
-      for (let i = 0; i < count; i++) {
-        sparkles.push({
-          x: x + (Math.random() - 0.5) * 14,
-          y: y + (Math.random() - 0.5) * 14,
-          vx: (Math.random() - 0.5) * 1.2,
-          vy: (Math.random() - 0.5) * 1.2 - 0.4,
-          life: 1,
-          size: 1.5 + Math.random() * 2.8
-        });
-      }
+      for (let i = 0; i < count; i++) sparkles.push({ x: x + (Math.random() - 0.5) * 14, y: y + (Math.random() - 0.5) * 14, vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.5) * 1.2 - 0.4, life: 1, size: 1.5 + Math.random() * 2.8 });
     }
 
     window.addEventListener('mousemove', e => addSparkles(e.clientX, e.clientY, 1));
-    window.addEventListener('touchmove', e => {
-      if (e.touches && e.touches[0]) {
-        addSparkles(e.touches[0].clientX, e.touches[0].clientY, 2);
-      }
-    }, { passive: true });
+    window.addEventListener('touchmove', e => { if (e.touches && e.touches[0]) addSparkles(e.touches[0].clientX, e.touches[0].clientY, 2); }, { passive: true });
 
     function animateSparkles() {
       sparkleCtx.clearRect(0, 0, sparkleCanvas.width, sparkleCanvas.height);
       for (let i = sparkles.length - 1; i >= 0; i--) {
-        const s = sparkles[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.life -= 0.032;
-        if (s.life <= 0) {
-          sparkles.splice(i, 1);
-          continue;
-        }
-        sparkleCtx.beginPath();
-        sparkleCtx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
-        sparkleCtx.fillStyle = `rgba(250, 231, 156, ${s.life})`;
-        sparkleCtx.fill();
+        const s = sparkles[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.032;
+        if (s.life <= 0) { sparkles.splice(i, 1); continue; }
+        sparkleCtx.beginPath(); sparkleCtx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+        sparkleCtx.fillStyle = `rgba(250, 231, 156, ${s.life})`; sparkleCtx.fill();
       }
       requestAnimationFrame(animateSparkles);
     }
 
-    // ==================== INIT ====================
-    ['pointerdown', 'touchstart', 'click'].forEach((evt) => {
-      document.addEventListener(evt, (e) => {
-        if (e.target && e.target.closest && e.target.closest('#audio-toggle')) return;
-        if (!firstGestureUnlocked) unlockAudioOnInteraction();
-      }, { passive: true });
-    });
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && (
+        e.target.closest('#audio-toggle') || e.target.closest('#gate-open-btn')
+      )) return;
+      if (!userMuted && bgAudioEl.paused) {
+        forcePlayAudio();
+      }
+    }, { passive: true });
 
     window.addEventListener('resize', resizeCanvases);
     window.addEventListener('load', () => {
-      resizeCanvases();
-      initSnow();
-      animateSnow();
-      animateSparkles();
-      applyConfigToDOM();
-      syncCustomAudioSource();
+      resizeCanvases(); initSnow(); animateSnow(); animateSparkles();
+      applyConfigToDOM(); syncCustomAudioSource();
     });
   </script>
 </body>
